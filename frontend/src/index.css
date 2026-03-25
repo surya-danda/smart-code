@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── ROOT & SCROLLBAR ─────────────────────────────────────── */
+:root {
+  --bg-primary: #1e1e1e;
+  --bg-secondary: #252526;
+  --bg-panel: #2d2d30;
+  --border: #3e3e42;
+  --text: #d4d4d4;
+  --accent: #0078d4;
+  --accent2: #4ec9b0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom minimal scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #1e1e1e; }
+::-webkit-scrollbar-thumb { background: #4a4a4f; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #0078d4; }
+
+/* ── UTILITIES ────────────────────────────────────────────── */
+.glass {
+  background: rgba(37, 37, 38, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(62, 62, 66, 0.6);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #0078d4, #4ec9b0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.glow-border {
+  box-shadow: 0 0 0 1px #0078d4, 0 0 12px rgba(0,120,212,0.3);
+}
+
+.hover-glow {
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.hover-glow:hover {
+  box-shadow: 0 0 0 1px #0078d460, 0 4px 20px rgba(0,120,212,0.2);
+  transform: translateY(-1px);
+}
+
+/* ── GRADE BADGE COLORS ───────────────────────────────────── */
+.grade-aplus { color: #4ec9b0; border-color: #4ec9b030; background: #4ec9b010; }
+.grade-a     { color: #4caf50; border-color: #4caf5030; background: #4caf5010; }
+.grade-bplus { color: #8bc34a; border-color: #8bc34a30; background: #8bc34a10; }
+.grade-b     { color: #cddc39; border-color: #cddc3930; background: #cddc3910; }
+.grade-c     { color: #ffca28; border-color: #ffca2830; background: #ffca2810; }
+.grade-d     { color: #ff8c00; border-color: #ff8c0030; background: #ff8c0010; }
+.grade-f     { color: #f44747; border-color: #f4474730; background: #f4474710; }
+
+/* ── SEVERITY COLORS ──────────────────────────────────────── */
+.severity-error   { color: #f44747; }
+.severity-warning { color: #ffca28; }
+.severity-info    { color: #9cdcfe; }
+
+/* ── CODE FONT ────────────────────────────────────────────── */
+.font-code {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ── BUTTON BASE ──────────────────────────────────────────── */
+.btn-primary {
+  @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-lg font-semibold text-sm
+         bg-vsc-accent text-white transition-all duration-200
+         hover:bg-blue-600 hover:shadow-lg active:scale-95 focus:outline-none;
+}
+.btn-secondary {
+  @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-lg font-semibold text-sm
+         bg-vsc-panel text-vsc-text border border-vsc-border transition-all duration-200
+         hover:border-vsc-accent hover:text-white active:scale-95 focus:outline-none;
+}
+.btn-danger {
+  @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-lg font-semibold text-sm
+         bg-red-700 text-white transition-all duration-200
+         hover:bg-red-600 active:scale-95 focus:outline-none;
+}
+
+/* ── INPUT BASE ───────────────────────────────────────────── */
+.input-dark {
+  @apply w-full px-4 py-3 rounded-lg bg-vsc-panel border border-vsc-border text-vsc-text
+         placeholder-vsc-muted font-sans text-sm outline-none
+         focus:border-vsc-accent focus:ring-2 focus:ring-vsc-accent focus:ring-opacity-20
+         transition-all duration-200;
+}
+
+/* ── CARD ─────────────────────────────────────────────────── */
+.card {
+  @apply bg-vsc-sidebar border border-vsc-border rounded-xl p-5;
+}
+
+/* ── SECTION HEADING ──────────────────────────────────────── */
+.section-title {
+  @apply text-xs font-semibold uppercase tracking-widest text-vsc-muted mb-3;
+}
+
+/* ── LOADING SPINNER ──────────────────────────────────────── */
+.spinner {
+  display: inline-block;
+  width: 20px; height: 20px;
+  border: 2px solid rgba(0,120,212,0.3);
+  border-top-color: #0078d4;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── PROGRESS BAR ─────────────────────────────────────────── */
+.progress-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--border);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #0078d4, #4ec9b0);
+  transition: width 1s ease-out;
+}
+
+/* ── MONACO EDITOR CONTAINER ──────────────────────────────── */
+.monaco-container {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
